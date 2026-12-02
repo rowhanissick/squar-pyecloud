@@ -1,0 +1,82 @@
+====================================================================
+     HEAVENOS CLOUD OS - COMPLETE STEP-BY-STEP STARTUP GUIDE
+====================================================================
+
+NOTE: Ye setup Google Cloud Shell ya kisi bhi Cloud Server pe chalega.
+Local PC pe koi heavy file download karne ki zaroorat nahi hai.
+
+HeavenOS Features:
+- Base: Ubuntu XFCE (Ultra-stable, zero Wayland bugs)
+- Multi-OS Program Support:
+  1. 🪟 Windows (.EXE, .MSI via Wine Engine)
+  2. 🍏 macOS (.DMG, .APP, .PKG Engine & Extractor)
+  3. 🐧 Linux & Mobile (.AppImage, .DEB, .APK Engine)
+- Theme: macOS Sonoma Dark UI (WhiteSur GTK & Icons, Traffic Light Window Controls)
+- Dock: Animated Plank Dock at bottom with Multi-OS Runners
+- Wallpaper: Permanent Lotus Wallpaper (Default system wallpapers purged)
+- Apps: Google Chrome, Discord, VS Code, GIMP, Audacity, VLC, FileZilla, Blender 3D, Krita, Kdenlive
+- File Uploader & Control Center: Drag & Drop web portal on Desktop (Port 8889)
+
+--------------------------------------------------------------------
+STEP 1: GOOGLE CLOUD SHELL OPEN KARO
+--------------------------------------------------------------------
+1. Browser me open karo: https://console.cloud.google.com/
+2. Apna Google Account login karo.
+3. Top-right bar me ">_" (Activate Cloud Shell) icon par click karo.
+4. Terminal open ho jayega.
+
+--------------------------------------------------------------------
+STEP 2: HEAVENOS START KARO
+--------------------------------------------------------------------
+OPTION A (Agar folder already local PC / Cloud Shell me hai - GitHub ki zaroorat NAHI hai):
+   bash start_heaven_os.sh
+   (ya agar 'heavon-os' subfolder me ho: cd heavon-os && bash start_heaven_os.sh)
+
+OPTION B (Agar fresh GitHub Clone karna ho):
+   docker rm -f heaven-os 2>/dev/null ; docker rmi heaven-os 2>/dev/null ; rm -rf heavon-os ; git clone https://github.com/INIooo/heavon-os.git && cd heavon-os && bash start_heaven_os.sh
+
+(HeavenOS build ho kar Port 8888 par launch ho jayega!)
+
+--------------------------------------------------------------------
+STEP 3: PUBLIC WEB LINK GENERATE KARO (MANUAL CLOUDFLARE TUNNEL)
+--------------------------------------------------------------------
+Agar tumhe public web link (browser/phone se access karne ke liye) chahiye,
+toh terminal me ye command run karo:
+
+curl -L --output cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x cloudflared && ./cloudflared tunnel --url http://localhost:8888
+
+Output me ek public link dikhegi:
+  https://xxxx-xxxx.trycloudflare.com
+
+Is link ko copy karke kisi bhi browser me kholo — Full HeavenOS macOS Sonoma Desktop khul jayega!
+
+--------------------------------------------------------------------
+STEP 4: FILES UPLOAD KAISE KAREIN (LOCAL PC TO HEAVENOS)
+--------------------------------------------------------------------
+Method A (Desktop App):
+  - HeavenOS Desktop par "Upload Files" icon par double-click karo.
+  - Web Uploader khulega — drag & drop karo, files direct Desktop par aa jayengi!
+
+Method B (Webtop Side Menu):
+  - Browser window me top-left edge par chhota arrow (`<`) menu open karo.
+  - "Upload" icon par click karke local PC se files select karo.
+
+--------------------------------------------------------------------
+STEP 5: HEAVENOS BAND / SHUTDOWN KAISE KAREIN
+--------------------------------------------------------------------
+1. Cloudflare tunnel band karne ke liye terminal me dabao:
+   Ctrl + C
+
+2. Container stop & delete karne ke liye command chalao:
+   bash stop_heaven_os.sh
+   (ya: docker rm -f heaven-os)
+
+--------------------------------------------------------------------
+TROUBLESHOOTING: "NO SPACE LEFT ON DEVICE" ERROR
+--------------------------------------------------------------------
+Agar Cloud Shell par disk space error aaye, to pehle ye run karo:
+   docker system prune -af --volumes ; docker builder prune -af
+Phir wapis build chalao:
+   bash start_heaven_os.sh
+
+====================================================================
